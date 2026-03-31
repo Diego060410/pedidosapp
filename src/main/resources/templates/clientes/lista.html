@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2c0b0e, #4a0f14, #1a1a1a);
+            padding: 35px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 35px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-weight: bold;
+            transition: 0.3s ease;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-inicio {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .btn-inicio:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        .btn-nuevo {
+            background: white;
+            color: #5b0f14;
+        }
+
+        .btn-nuevo:hover {
+            background: #f5dede;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        thead {
+            background: rgba(255,255,255,0.12);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: center;
+            color: white;
+        }
+
+        th {
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            transition: 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .acciones a {
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            margin: 0 4px;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .btn-editar {
+            background: #ffffff;
+            color: #5b0f14;
+        }
+
+        .btn-editar:hover {
+            background: #f0dede;
+        }
+
+        .btn-eliminar {
+            background: rgba(255, 80, 80, 0.85);
+            color: white;
+        }
+
+        .btn-eliminar:hover {
+            background: rgba(255, 50, 50, 1);
+        }
+
+        .sin-datos {
+            text-align: center;
+            color: #f0dede;
+            padding: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .top-actions {
+                flex-direction: column;
+            }
+
+            table, thead, tbody, th, td, tr {
+                display: block;
+                width: 100%;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tbody tr {
+                margin-bottom: 15px;
+                border-radius: 15px;
+                padding: 10px;
+                background: rgba(255,255,255,0.05);
+            }
+
+            td {
+                text-align: left;
+                padding: 10px 15px;
+                position: relative;
+            }
+
+            td::before {
+                font-weight: bold;
+                display: block;
+                margin-bottom: 5px;
+                color: #f5dede;
+            }
+
+            td:nth-child(1)::before { content: "ID"; }
+            td:nth-child(2)::before { content: "Nombre"; }
+            td:nth-child(3)::before { content: "Correo"; }
+            td:nth-child(4)::before { content: "Teléfono"; }
+            td:nth-child(5)::before { content: "Acciones"; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>👥 Lista de Clientes</h1>
+
+    <div class="top-actions">
+        <a th:href="@{/}" class="btn btn-inicio">🏠 Inicio</a>
+        <a th:href="@{/clientes/nuevo}" class="btn btn-nuevo">➕ Nuevo Cliente</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(clientes)}">
+            <td colspan="5" class="sin-datos">No hay clientes registrados.</td>
+        </tr>
+
+        <tr th:each="c : ${clientes}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.nombre}"></td>
+            <td th:text="${c.correo}"></td>
+            <td th:text="${c.telefono}"></td>
+            <td class="acciones">
+                <a th:href="@{/clientes/editar/{id}(id=${c.id})}" class="btn-editar">Editar</a>
+                <a th:href="@{/clientes/eliminar/{id}(id=${c.id})}"
+                   class="btn-eliminar"
+                   onclick="return confirm('¿Seguro que deseas eliminar este cliente?')">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
+</html>

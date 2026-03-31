@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Pedidos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2c0b0e, #4a0f14, #1a1a1a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 25px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.7rem;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #f1d6d6;
+            font-size: 1.05rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 22px;
+            padding: 30px 25px;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.35);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 18px;
+        }
+
+        .menu-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .menu-card p {
+            font-size: 0.95rem;
+            color: #f0dede;
+            line-height: 1.5;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #e8cfcf;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .menu-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📦 Sistema de Pedidos</h1>
+        <p>Gestión de clientes, pedidos y detalle de pedidos</p>
+    </div>
+
+    <div class="menu-grid">
+        <a th:href="@{/clientes}" class="menu-card">
+            <div class="icon">👤</div>
+            <h2>Clientes</h2>
+            <p>Administra el registro de clientes, correos y teléfonos.</p>
+        </a>
+
+        <a th:href="@{/pedidos}" class="menu-card">
+            <div class="icon">🧾</div>
+            <h2>Pedidos</h2>
+            <p>Registra y controla los pedidos realizados por cada cliente.</p>
+        </a>
+
+        <a th:href="@{/detalles}" class="menu-card">
+            <div class="icon">📋</div>
+            <h2>Detalle Pedido</h2>
+            <p>Gestiona productos, cantidades, precios y totales del pedido.</p>
+        </a>
+    </div>
+
+    <div class="footer">
+        © 2026 - Sistema desarrollado con Spring Boot + Thymeleaf + MySQL
+    </div>
+</div>
+
+</body>
+</html>
